@@ -4,28 +4,35 @@
 
 ## Snapshot
 
-- Last updated: `NOT RECORDED`
-- Repository fork URL: `NOT CONFIRMED`
-- Local repository path: `NOT CONFIRMED`
-- Primary coding agent: `Kilo (user preference; installed version must be checked)`
+- Last updated: `2026-12-04T10:53:54Z`
+- Repository fork URL: `https://github.com/syed-adeel872/learn-mcp` (VERIFIED via git remote -v; origin remote matches)
+- Local repository path: `Documents/GitHub/learn-mcp` (working directory)
+- Primary coding agent: `Kilo (user preference)`
 - Kilo version: `NOT VERIFIED`
 - Node.js version: `NOT VERIFIED`
 - npm version: `NOT VERIFIED`
 - Git version: `NOT VERIFIED`
 - Wrangler version: `NOT VERIFIED`
+- AI Engineering Kit: installed in repository root (commit `c8c731f`, message "Install AI Engineering Kit", 28 kit files added)
+- Read-only Git audit: passed (no official files overwritten; no secrets committed)
+- Root kilo.jsonc: created; its 6 instruction paths verified on disk (file is untracked, not committed)
+- Project skills: 7 discovered in `.agents/skills/`
+- Runtime instruction enforcement: NOT VERIFIED
+- Kilo organizer approval: NOT CONFIRMED
+- Git remotes: origin = `https://github.com/syed-adeel872/learn-mcp.git` (verified fork); upstream = `https://github.com/panaversity/learn-mcp.git`
 - Personal target date: `11 December 2026 (user-stated; reconfirm if schedule changes)`
 - Official deadline: `13 December 2026, 11:59 PM PKT (verify against live form before submission)`
 
 ## Current phase
 
-`PREPARATION / NOT VERIFIED`
+`PREPARATION / SETUP`
 
 ## Step status
 
 | Step | Status | Evidence / URL / tag | Open issues |
 |---|---|---|---|
-| 00 Readiness | NOT VERIFIED | | |
-| 01–21 | NOT STARTED / NOT VERIFIED | | |
+| 00 Readiness | NOT STARTED | | |
+| 01–21 | NOT STARTED | | |
 
 Use only: `NOT STARTED`, `IN PROGRESS`, `PASS`, `PARTIAL`, `BLOCKED`, `NOT VERIFIED`.
 
@@ -33,7 +40,7 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `PASS`, `PARTIAL`, `BLOCKED`, `NOT VERIF
 
 | Service | Account/project | Plan | Free-plan limit checked on | Secrets configured? | Notes |
 |---|---|---|---|---|---|
-| GitHub | NOT CONFIRMED | | | N/A | |
+| GitHub | https://github.com/syed-adeel872/learn-mcp (fork) | | | N/A | origin remote verified |
 | Cloudflare | NOT CONFIRMED | | | NOT VERIFIED | |
 | Neon | NOT CONFIRMED | | | NOT VERIFIED | |
 | Anthropic/Claude | NOT CONFIRMED | | | NOT VERIFIED | |

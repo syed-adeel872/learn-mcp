@@ -1,0 +1,11 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "instructions": [
+    "PROJECT_DOCS/AI_CODE_READABILITY_AND_HUMAN_REVIEW.md",
+    ".kilo/rules/00-project-operating-contract.md",
+    ".kilo/rules/10-human-readable-code.md",
+    ".kilo/rules/20-frontend-quality.md",
+    ".kilo/rules/30-security-and-data.md",
+    ".kilo/rules/40-testing-and-reporting.md"
+  ]
+}
