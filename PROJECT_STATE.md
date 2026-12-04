@@ -4,7 +4,7 @@
 
 ## Snapshot
 
-- Last updated: `2026-12-04T10:53:54Z`
+- Last updated: `2026-12-04T11:11:12Z`
 - Repository fork URL: `https://github.com/syed-adeel872/learn-mcp` (VERIFIED via git remote -v; origin remote matches)
 - Local repository path: `Documents/GitHub/learn-mcp` (working directory)
 - Primary coding agent: `Kilo (user preference)`
@@ -15,7 +15,7 @@
 - Wrangler version: `NOT VERIFIED`
 - AI Engineering Kit: installed in repository root (commit `c8c731f`, message "Install AI Engineering Kit", 28 kit files added)
 - Read-only Git audit: passed (no official files overwritten; no secrets committed)
-- Root kilo.jsonc: created; its 6 instruction paths verified on disk (file is untracked, not committed)
+- Root kilo.jsonc: committed and pushed to origin/main; all 6 instruction paths verified on GitHub.
 - Project skills: 7 discovered in `.agents/skills/`
 - Runtime instruction enforcement: NOT VERIFIED
 - Kilo organizer approval: NOT CONFIRMED
