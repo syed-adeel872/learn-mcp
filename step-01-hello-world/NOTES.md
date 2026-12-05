@@ -296,7 +296,8 @@ Client integration has been tested manually in both Claude and ChatGPT using the
 ### Screenshot and commit status
 
 - **Screenshots exist locally:** Both `step-01-hello-world/claude.png` (62,927 bytes, valid PNG) and `step-01-hello-world/chatgpt.png` (48,907 bytes, valid PNG) are present in the step folder.
-- **Screenshots NOT yet committed or pushed:** Neither screenshot file has been added to Git or pushed to any remote. `git status` shows both as untracked files.
+**Screenshots committed and pushed:** Both step-01-hello-world/claude.png and step-01-hello-world/chatgpt.png are committed and pushed, and are available in the step-01-done tag.
+
 - **Deployment unchanged:** The Worker remains deployed at version `a783f24a-5868-4511-9389-5ec9e9a3cad0`. No redeployment was performed for this documentation update.
 
 ### Verification notes
