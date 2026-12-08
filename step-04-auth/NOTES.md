@@ -238,12 +238,12 @@ The following manual client acceptance results were reported by the user/owner. 
 
 ## Manual evidence checklist
 
-All items below are **pending** — no evidence exists yet. Do not mark complete until the actual artifact exists.
+The following manual evidence items are complete or pending as noted:
 
 - [x] `step-04-auth/claude.png` — screenshot showing signing in and using notes in Claude.ai or Claude Desktop (crop out anything private). Verified: valid image, shows notes CRUD + company members, black redaction bars on sensitive IDs, no credentials exposed. Suitable as submission evidence.
 - [x] `step-04-auth/chatgpt.png` — screenshot showing signing in and using notes in ChatGPT (custom MCP server) (crop out anything private). Verified: valid image, shows notes CRUD + company members, black redaction bars on sensitive IDs, no credentials exposed. Suitable as submission evidence.
-- [ ] Defence video link — project-defence video (up to 5 minutes) explaining one tool end to end and one tenant-isolation decision; link added to NOTES.md
-- [ ] Three reflection lines — written in the Reflection section below, in the user's own words
+- [ ] Defence video link — project-defence video (up to 5 minutes) explaining one tool end to end and one tenant-isolation decision; link added to NOTES.md — **PENDING**
+- [x] Three reflection lines — written in the Reflection section below, in the user's own words — **COMPLETE**
 
 ## Defence video preparation (checklist, max 5 minutes)
 
@@ -251,15 +251,16 @@ Record a screen recording explaining one tool end to end and one tenant-isolatio
 
 | # | Segment | What to show on screen | What to explain verbally | Max time |
 |---|---------|----------------------|------------------------|----------|
-| 1 | Step 04 objective | Deployed Worker URL (`/health` → 200 `{"status":"ok"}`) | "Step 04 adds OAuth authorization with Better Auth and D1 to the notes server from Step 03. Every tool call now knows who is calling." | 30s |
-| 2 | Auth architecture | `GET /.well-known/oauth-protected-resource` and `GET /.well-known/oauth-authorization-server` metadata | "Protected-resource discovery returns the MCP resource and authorization servers. Authorization-server discovery advertises CIMD (`client_id_metadata_document_supported: true`) with DCR as the compatibility fallback." | 45s |
-| 3 | Claude.ai notes CRUD | Connect to `https://learn-mcp-step-04.adeelwaseem5402.workers.dev/mcp`, sign in, call `list_notes`, `create_note`, `get_note`, `delete_note` | "Claude.ai completes OAuth sign-in, receives an audience-bound JWT, and sends it with every `/mcp` request. `requireMcpAuth` validates signature, issuer, audience, expiry." | 90s |
-| 4 | ChatGPT notes CRUD | Connect ChatGPT custom MCP server to the same `/mcp` URL, complete sign-in, call `list_notes` / `create_note` | "ChatGPT identifies itself with a Client ID Metadata Document at `https://chatgpt.com/oauth/client.json`, which the server fetches through the CIMD transport." | 90s |
-| 5 | Tenant isolation | Show two different users/companies; each sees only their own notes; `list_company_members` returns 403 for non-admin | "KV keys are prefixed `org:<orgId>:user:<userId>:note:<id>` from the verified token. Role is re-checked against D1 on every request. A member cannot call the admin tool." | 60s |
-| 6 | Automated test evidence | Run `npm run test` showing 60/60 PASS | "60 integration tests pass: auth token paths, discovery metadata, OAuth flow, personal company creation, consent denial, refresh rotation, invalid_signature, CIMD transport, tenant isolation." | 45s |
-| 7 | CIMD limitation | Show `src/cimd-fetch.ts` lines 149-159 | "DNS rebinding TOCTOU: DoH validates the hostname, but Workers `fetch` re-resolves internally. The validated IP is never pinned. This is a Cloudflare Workers runtime limitation (workerd #6903), documented as PARTIAL — not a code bug." | 60s |
+| 1 | Step 04 objective (works in under a minute) | Deployed Worker URL (`/health` → 200 `{"status":"ok"}`) | "Step 04 adds OAuth authorization with Better Auth and D1 to the notes server from Step 03. Every tool call now knows who is calling." | 20s |
+| 2 | Auth architecture | `GET /.well-known/oauth-protected-resource` and `GET /.well-known/oauth-authorization-server` metadata | "Protected-resource discovery returns the MCP resource and authorization servers. Authorization-server discovery advertises CIMD (`client_id_metadata_document_supported: true`) with DCR as the compatibility fallback." | 30s |
+| 3 | One tool end-to-end: Claude.ai notes CRUD (under one minute) | Connect to `https://learn-mcp-step-04.adeelwaseem5402.workers.dev/mcp`, sign in, call `list_notes`, `create_note`, `get_note`, `delete_note` | "Follows input schema → auth → verified tenant context → data read/write → response returned to model. `requireMcpAuth` validates signature, issuer, audience, expiry against JWKS." | 50s |
+| 4 | ChatGPT notes CRUD | Connect ChatGPT custom MCP server to the same `/mcp` URL, complete sign-in, call `list_notes` / `create_note` | "ChatGPT identifies itself with a Client ID Metadata Document at `https://chatgpt.com/oauth/client.json`, which the server fetches through the CIMD transport." | 40s |
+| 5 | One tenant-isolation decision | Show two different users/companies; each sees only their own notes; `list_company_members` returns 403 for non-admin | "Company comes from verified token, never from tool input. KV keys prefixed `org:<orgId>:user:<userId>:note:<id>`. Role re-checked against D1 every request. Test `tests/index.test.ts` proves cross-org note access is blocked." | 50s |
+| 6 | Automated test evidence | Run `npm run test` showing 60/60 PASS | "60 integration tests pass: auth token paths, discovery metadata, OAuth flow, personal company creation, consent denial, refresh rotation, invalid_signature, CIMD transport, tenant isolation." | 20s |
+| 7 | CIMD limitation (PARTIAL) | Show `src/cimd-fetch.ts` lines 149-159 | "DNS rebinding TOCTOU: DoH validates hostname, but Workers `fetch` re-resolves. Validated IP never pinned. Documented as PARTIAL — Cloudflare Workers runtime limitation (workerd #6903), not a code bug." | 20s |
+| 8 | One AI change/refusal/fix (`[USER TO CONFIRM]`) | Show `src/pages.ts` blank-page fix or `src/index.ts` module-scope fix | `[USER TO CONFIRM]` — Confirm which AI-generated suggestion the user changed/refused/fixed and why. Candidates: blank sign-in page fix (`name.parentElement.hidden` hid entire form instead of name field); or MCP resource URL fix (`createAuth(env)` deferred from module scope to fetch handler because `BETTER_AUTH_URL` was undefined during Cloudflare upload validation). | 30s |
 
-Total maximum: ~7 minutes — trim segments 3-4 if needed to stay within 5 minutes.
+Target duration: approximately 4 minutes 30 seconds; maximum permitted duration: 5 minutes. Keep the remaining 30 seconds as recording buffer.
 
 ## Reflection
 
@@ -269,7 +270,7 @@ I learned that writing code with AI is only one part of building a project. A wo
 2. What was hard, and how I got past it:
 The most challenging part was the CIMD implementation and the issues we encountered during its development. We faced repeated technical difficulties that required extensive research, investigation, and experimentation before we could understand the underlying limitations and decide on an appropriate approach.
 
-3. What I will learn next on your own:
+3. What I will learn next on my own:
 In future projects, I would work in slightly larger, more consolidated steps instead of breaking the work into too many small steps. However, this would not mean sacrificing testing, verification, documentation, or security reviews. I want to improve execution efficiency while maintaining the same level of quality and attention to detail.
 
 ## independent review (to be arranged)
@@ -277,8 +278,13 @@ In future projects, I would work in slightly larger, more consolidated steps ins
 
 ## Remaining manual actions (user only)
 
-- Connect and sign in from claude.ai / Claude Desktop and ChatGPT; capture `claude.png` and `chatgpt.png` (see Manual evidence checklist above).
-- Record the project-defence video (up to 5 minutes); add the link to NOTES.md (see Defence video preparation above).
-- Write the three Reflection lines in your own words (see Reflection section above).
-- Tag `step-04-done` and push to your fork (GitHub Desktop: History → right-click commit → Create Tag → Push origin).
-- Submit through the form (fork URL, last step completed, live server URL).
+- Record the project-defence video (up to 5 minutes); add the link to NOTES.md — **PENDING**
+- Submit/update through the hackathon form (fork URL, last step completed, live server URL) — **PENDING**
+
+**Already complete — not repeated here:**
+- Claude.ai testing: User-confirmed 5/5 PASS — screenshot `claude.png` captured
+- ChatGPT testing: User-confirmed 5/5 PASS — screenshot `chatgpt.png` captured
+- Three reflection lines: Written in the Reflection section above
+- `step-04-done` tag: Created and pushed to fork `syed-adeel872/learn-mcp` (commit `e978b04f844a9b5af20e9a862b72585ff162fe3b`)
+
+Claude Desktop must remain explicitly marked as NOT TESTED — no evidence of Claude Desktop testing exists.
