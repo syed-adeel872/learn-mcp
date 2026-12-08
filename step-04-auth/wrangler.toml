@@ -1,0 +1,16 @@
+name = "learn-mcp-step-04"
+main = "src/index.ts"
+compatibility_date = "2026-12-06"
+
+[[kv_namespaces]]
+binding = "NOTES"
+id = "c7885dd3580e4830a96e6d09f7b399b6"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "learn-mcp-step-04-auth"
+database_id = "4d13d5af-44be-434f-a028-02c4e799329a"
+migrations_dir = "./migrations"
+
+[vars]
+BETTER_AUTH_URL = "https://learn-mcp-step-04.adeelwaseem5402.workers.dev"

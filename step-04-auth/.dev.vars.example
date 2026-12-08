@@ -1,0 +1,5 @@
+# Example local development variables for step-04-auth.
+# Copy this file to .dev.vars and fill in real values for local development.
+# Never commit .dev.vars — it is git-ignored.
+BETTER_AUTH_SECRET=replace-me-with-a-generated-secret
+BETTER_AUTH_URL=http://localhost:8787
